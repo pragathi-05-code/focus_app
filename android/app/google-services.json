@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "954084415161",
+    "project_id": "focus-app-1ad60",
+    "storage_bucket": "focus-app-1ad60.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:954084415161:android:e94cda8fcc9b33effcad68",
+        "android_client_info": {
+          "package_name": "com.example.focus_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAskNShdTx5dfzPB53lJMuusAml4eMoiow"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
