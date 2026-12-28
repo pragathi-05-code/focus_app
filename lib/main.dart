@@ -1,6 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
+import 'features/auth/login_screen.dart';
+import 'features/home/home_screen.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -19,8 +22,16 @@ class FocusApp extends StatelessWidget {
     return MaterialApp(
       title: 'Focus App',
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-      home: const Scaffold(
-        body: Center(child: Text('Firebase connected')),
+      home: StreamBuilder<User?>(
+        stream: FirebaseAuth.instance.authStateChanges(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+          return snapshot.hasData ? const HomeScreen() : const LoginScreen();
+        },
       ),
     );
   }
