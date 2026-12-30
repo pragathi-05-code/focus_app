@@ -56,52 +56,77 @@ class _TimerScreenState extends State<TimerScreen> {
     super.dispose();
   }
 
-  @override
+   @override
   Widget build(BuildContext context) {
     final m = (_secondsLeft ~/ 60).toString().padLeft(2, '0');
     final s = (_secondsLeft % 60).toString().padLeft(2, '0');
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text('$m:$s',
-              style: const TextStyle(fontSize: 72, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 24),
-          Wrap(
-            spacing: 8,
-            children: _subjects
-                .map((e) => ChoiceChip(
-                      label: Text(e),
-                      selected: _subject == e,
-                      onSelected: _running ? null : (_) => setState(() => _subject = e),
-                    ))
-                .toList(),
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 8,
-            children: [15, 25, 45, 60]
-                .map((e) => ChoiceChip(
-                      label: Text('$e min'),
-                      selected: _minutes == e,
-                      onSelected: _running
-                          ? null
-                          : (_) => setState(() {
-                                _minutes = e;
-                                _secondsLeft = e * 60;
-                              }),
-                    ))
-                .toList(),
-          ),
-          const SizedBox(height: 32),
-          _running
-              ? FilledButton(
-                  onPressed: () => _finish(completed: false),
-                  child: const Text('Stop and save'),
-                )
-              : FilledButton(onPressed: _start, child: const Text('Start focus')),
-        ],
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: 200,
+              height: 200,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  SizedBox.expand(
+                    child: CircularProgressIndicator(
+                      value: _secondsLeft / (_minutes * 60),
+                      strokeWidth: 12,
+                      strokeCap: StrokeCap.round,
+                      backgroundColor:
+                          Theme.of(context).colorScheme.primaryContainer,
+                    ),
+                  ),
+                  Text('$m:$s',
+                      style: const TextStyle(
+                          fontSize: 52, fontWeight: FontWeight.bold)),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              children: _subjects
+                  .map((e) => ChoiceChip(
+                        label: Text(e),
+                        selected: _subject == e,
+                        onSelected:
+                            _running ? null : (_) => setState(() => _subject = e),
+                      ))
+                  .toList(),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              children: [15, 25, 45, 60]
+                  .map((e) => ChoiceChip(
+                        label: Text('$e min'),
+                        selected: _minutes == e,
+                        onSelected: _running
+                            ? null
+                            : (_) => setState(() {
+                                  _minutes = e;
+                                  _secondsLeft = e * 60;
+                                }),
+                      ))
+                  .toList(),
+            ),
+            const SizedBox(height: 28),
+            _running
+                ? FilledButton(
+                    onPressed: () => _finish(completed: false),
+                    child: const Text('Stop and save'),
+                  )
+                : FilledButton(
+                    onPressed: _start, child: const Text('Start focus')),
+          ],
+        ),
       ),
     );
   }
