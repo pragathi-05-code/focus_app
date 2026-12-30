@@ -1,3 +1,4 @@
+import '../timer/timer_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -17,9 +18,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(
-        child: Text('Welcome, ${user?.displayName ?? 'student'}!'),
-      ),
+            body: const TimerScreen(),
     );
   }
 }
