@@ -1,3 +1,4 @@
+import '../../services/user_service.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +30,8 @@ class _LoginScreenState extends State<LoginScreen> {
     final credential = GoogleAuthProvider.credential(
       idToken: account.authentication.idToken,
     );
-    await FirebaseAuth.instance.signInWithCredential(credential);
+   final result = await FirebaseAuth.instance.signInWithCredential(credential);
+if (result.user != null) await UserService.saveProfile(result.user!); 
   } on GoogleSignInException catch (e) {
     setState(() => _error = e.description ?? e.code.name);
   } on FirebaseAuthException catch (e) {
